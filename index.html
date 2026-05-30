@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JurisDraft IDE - Intelligent Legal Document Editor & LaTeX Compiler</title>
+  <meta name="description" content="JurisDraft is a modern, premium Legal IDE that understands legal prose, flags legalese complexity, audits defined terms, and compiles legal documents to professional LaTeX.">
+  
+  <!-- Modern Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Panel -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <!-- Animated Scales SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="scales-svg">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <line x1="5" y1="7" x2="19" y2="7"></line>
+            <path d="M5 7L2 12h6L5 7z"></path>
+            <path d="M19 7l-3 5h6l-3-5z"></path>
+            <path d="M2 17c0 2 5 3 10 3s10-1 10-3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>JurisDraft <span class="badge-ide">IDE</span></h1>
+          <p>Legal Text Engine & LaTeX Compiler</p>
+        </div>
+      </div>
+
+      <!-- Quick Template & Document Controls -->
+      <div class="header-controls">
+        <div class="select-wrapper">
+          <label for="template-selector">Contract Template</label>
+          <select id="template-selector" aria-label="Select legal document template">
+            <option value="nda">Mutual Non-Disclosure Agreement (NDA)</option>
+            <option value="consulting">Independent Contractor Agreement</option>
+            <option value="termsheet">Seed Term Sheet (Boilerplate)</option>
+            <option value="blank">Blank Legal Parchment</option>
+          </select>
+        </div>
+        
+        <div class="action-buttons">
+          <button id="btn-copy-latex" class="btn-secondary" title="Copy generated LaTeX code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy LaTeX
+          </button>
+          
+          <button id="btn-download-tex" class="btn-primary" title="Download LaTeX (.tex) file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export .TEX
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Legalese Score Ring -->
+      <div class="header-metrics">
+        <div class="metric-score" title="Legalese Complexity Score. Red means dense archaic wording; green means clear modern English.">
+          <div class="gauge-container">
+            <svg viewBox="0 0 36 36" class="circular-gauge">
+              <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+              <path id="gauge-fill" class="gauge-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+            </svg>
+            <div class="gauge-percentage">
+              <span id="score-value">0</span><span class="pct">%</span>
+            </div>
+          </div>
+          <div class="metric-info">
+            <span class="metric-label">Legalese Density</span>
+            <span id="score-level" class="metric-status status-good">Modern English</span>
+          </div>
+        </div>
+
+        <div class="metric-divider"></div>
+
+        <div class="metric-wordcount">
+          <div class="metric-large-text" id="word-count">0</div>
+          <span class="metric-label">Words</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="main-layout">
+      
+      <!-- LEFT COLUMN: Drafting Area & Clause Drawer -->
+      <section class="left-pane">
+        <!-- Section Tabs: Editor vs Clause Library -->
+        <div class="pane-tabs-header">
+          <button id="tab-editor" class="pane-tab active" data-pane="drafting-canvas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Visual Draft Paper
+          </button>
+          
+          <button id="tab-clauses" class="pane-tab" data-pane="clause-library">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Boilerplate Clause Library
+          </button>
+        </div>
+
+        <div class="pane-contents">
+          <!-- Drafting Paper Workspace -->
+          <div id="pane-drafting-canvas" class="pane-content-view active">
+            <div class="editor-outer-scroller">
+              <div class="legal-paper-margins">
+                <!-- Authentic margin guidelines with line numbers typical of legal paper -->
+                <div class="legal-line-numbers" id="paper-line-numbers">
+                  <!-- Generated dynamically via JS -->
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                </div>
+                
+                <div class="legal-paper-sheet">
+                  <!-- Dynamic contenteditable for text inputs -->
+                  <div id="legal-editor" contenteditable="true" spellcheck="false" placeholder="Draft your legal document here, or choose a template above to begin..."></div>
+                </div>
+              </div>
+            </div>
+            <div class="editor-footer">
+              <span class="editor-info-tips">💡 Tip: Double-click any word to view details. Hover highlighted legalese for instant translations.</span>
+              <span class="editor-lines-badge" id="editor-total-lines">Lines: 0</span>
+            </div>
+          </div>
+
+          <!-- Clause Library Pane -->
+          <div id="pane-clause-library" class="pane-content-view">
+            <div class="clause-library-container">
+              <div class="library-search-box">
+                <input type="text" id="clause-search" placeholder="Search standard clauses (e.g. indemnity, liability)..." aria-label="Search boilerplate clauses">
+              </div>
+              
+              <div class="clause-list" id="clause-items-list">
+                <!-- Populate clauses dynamically via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE/RIGHT COLUMN: Split Live Previews -->
+      <section class="preview-pane">
+        <!-- Tabs Header for Output options -->
+        <div class="pane-tabs-header">
+          <button id="preview-tab-rendered" class="pane-tab active" data-view="rendered">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            Compiled Legal Document
+          </button>
+          
+          <button id="preview-tab-latex" class="pane-tab" data-view="latex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            LaTeX Source Code
+          </button>
+        </div>
+
+        <div class="preview-contents">
+          <!-- Rendered Beautiful Legal Print Preview -->
+          <div id="view-rendered-document" class="preview-content-view active">
+            <div class="rendered-paper-scroller">
+              <div class="rendered-page-shadow">
+                <div class="rendered-legal-page" id="rendered-page-container">
+                  <!-- Renders parsed HTML content representing beautiful legal typography -->
+                  <div class="rendered-document-title" id="rendered-doc-title">MUTUAL NON-DISCLOSURE AGREEMENT</div>
+                  <div class="rendered-document-body" id="rendered-doc-body">
+                    <!-- Synced and compiled HTML output goes here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LaTeX raw markup code view -->
+          <div id="view-latex-code" class="preview-content-view">
+            <div class="latex-container">
+              <div class="latex-editor-header">
+                <span class="latex-filename">jurisdraft_export.tex</span>
+                <span class="latex-engine-tag">pdflatex compliant</span>
+              </div>
+              <pre class="latex-pre-code"><code id="latex-output-code" class="fira-font">% Compilable LaTeX code will generate here automatically...</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: Smart AI Intelligence Suite -->
+      <section class="intelligence-pane">
+        <div class="sidebar-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" class="ai-sparkle">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <h2>Legal AI Suite</h2>
+        </div>
+
+        <!-- Sidebar Tab Switcher -->
+        <div class="sidebar-tabs-bar">
+          <button id="sidebar-tab-auditor" class="sidebar-tab active">
+            Drafting Auditor
+          </button>
+          <button id="sidebar-tab-crusher" class="sidebar-tab">
+            💥 Paperwork Crusher
+          </button>
+        </div>
+
+        <div class="intelligence-widgets">
+          <!-- PANEL 1: Drafting Auditor Panel -->
+          <div id="auditor-widgets-panel" class="sidebar-panel-view active">
+            <!-- WIDGET 1: Legalese Translator -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Legalese to Plain English</h3>
+                <span class="widget-count-badge badge-warning" id="legalese-issues-count">0</span>
+              </div>
+              
+              <div class="widget-body" id="legalese-translator-body">
+                <div class="empty-state">
+                  <p>No complex legalese found yet. Keep typing clearly!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 2: Defined Terms Auditor -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Defined Terms Auditor</h3>
+                <span class="widget-count-badge badge-error" id="terms-issues-count">0</span>
+              </div>
+              
+              <div class="widget-body">
+                <div class="tabs-sub-header">
+                  <button class="sub-tab active" id="sub-tab-defined">Defined Terms (<span id="defined-terms-count">0</span>)</button>
+                  <button class="sub-tab" id="sub-tab-issues">Auditor Warnings</button>
+                </div>
+                
+                <div class="sub-tab-contents">
+                  <div id="defined-terms-list" class="sub-tab-view active">
+                    <div class="terms-grid" id="terms-grid-body">
+                      <!-- Terms list populated by JS -->
+                      <div class="empty-state-small">No defined terms identified yet. Mark with quotes like "Purchaser".</div>
+                    </div>
+                  </div>
+                  
+                  <div id="terms-warnings-list" class="sub-tab-view">
+                    <div class="warnings-list-container" id="terms-warnings-body">
+                      <!-- Auditing warnings populated by JS -->
+                      <div class="empty-state-small success-text">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="display:inline; vertical-align:middle; margin-right:4px;">
+                          <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        All terms parsed are used consistently.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 3: Contract Completeness Checklist -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Completeness Checklist</h3>
+                <span class="widget-count-badge badge-info" id="checklist-progress">0/5</span>
+              </div>
+              
+              <div class="widget-body">
+                <ul class="completeness-list" id="completeness-list-body">
+                  <li id="check-preamble">
+                    <span class="checkbox-circle"></span>
+                    <div class="check-text">
+                      <strong>Preamble & Parties</strong>
+                      <span>Identifies document type and signatory parties.</span>
+                    </div>
+                  </li>
+                  <li id="check-effective">
+                    <span class="checkbox-circle"></span>
+                    <div class="check-text">
+                      <strong>Effective Date</strong>
+                      <span>Establishes when the agreement takes effect.</span>
+                    </div>
+                  </li>
+                  <li id="check-covenants">
+                    <span class="checkbox-circle"></span>
+                    <div class="check-text">
+                      <strong>Core Covenants</strong>
+                      <span>Defines actual obligations and covenants ("shall").</span>
+                    </div>
+                  </li>
+                  <li id="check-governing">
+                    <span class="checkbox-circle"></span>
+                    <div class="check-text">
+                      <strong>Governing Law</strong>
+                      <span>Determines choice of law jurisdiction.</span>
+                    </div>
+                  </li>
+                  <li id="check-signatures">
+                    <span class="checkbox-circle"></span>
+                    <div class="check-text">
+                      <strong>Signatures Block</strong>
+                      <span>Validates signing lines for authorized parties.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: Paperwork Crusher Panel -->
+          <div id="crusher-widgets-panel" class="sidebar-panel-view">
+            <!-- WIDGET 1: Plain English Summary -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Executive Summary</h3>
+                <span class="widget-count-badge badge-info">Review</span>
+              </div>
+              <div class="widget-body">
+                <div class="crusher-summary-card" id="crusher-summary-text">
+                  Ingesting and analyzing contract clauses...
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 2: Hidden Traps Risk Scanner -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Hidden Traps Scanner</h3>
+                <span class="widget-count-badge badge-error" id="crusher-traps-count">0</span>
+              </div>
+              <div class="widget-body" id="crusher-traps-body">
+                <div class="empty-state-small">Scanning for high-risk trap clauses...</div>
+              </div>
+            </div>
+
+            <!-- WIDGET 3: Extracted Deadlines Timeline -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Extracted Deadlines</h3>
+                <span class="widget-count-badge badge-warning" id="crusher-deadlines-count">0</span>
+              </div>
+              <div class="widget-body">
+                <div class="timeline-container" id="crusher-timeline-body">
+                  <div class="empty-state-small">Analyzing dates and obligations...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WIDGET 4: Next Steps Negotiator -->
+            <div class="intel-widget">
+              <div class="widget-title">
+                <h3>Negotiation Responder</h3>
+                <button id="btn-copy-proposal" class="btn-autofix" style="background-color:rgba(99, 102, 241, 0.1); color:var(--accent-color); border-color:rgba(99, 102, 241, 0.2);" title="Copy counter-proposal to clipboard">
+                  Copy Email
+                </button>
+              </div>
+              <div class="widget-body">
+                <div class="proposal-mail-box">
+                  <div class="mail-header" id="proposal-mail-headers">
+                    <div><strong>To:</strong> APEX CEO</div>
+                    <div><strong>Subject:</strong> Re: Contractor Agreement Terms</div>
+                  </div>
+                  <textarea id="proposal-mail-text" readonly></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Main JavaScript App -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

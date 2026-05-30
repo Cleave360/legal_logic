@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case In A Box - Conversational Client Legal Intake Agent</title>
+  <meta name="description" content="Case In A Box is a conversational legal intake assistant that gathers client facts, adapter chatbot scripts, audits evidence in real-time, and outputs a verified lawyer brief.">
+  
+  <!-- Premium Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="/case-in-a-box/style.css">
+</head>
+<body>
+  <div class="casebox-container">
+    <!-- Header -->
+    <header class="casebox-header">
+      <div class="brand">
+        <div class="box-icon">
+          <!-- Legal Suitcase / Box SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="case-svg">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h2>Case In A Box <span class="badge-beta">CRUSHER</span></h2>
+          <p>Instant Conversational Intake & Legal Brief Triage</p>
+        </div>
+      </div>
+      
+      <!-- Back Link to parent IDE app -->
+      <div class="header-right">
+        <a href="/" class="btn-ide-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Return to JurisDraft IDE
+        </a>
+      </div>
+    </header>
+
+    <!-- Top Area: Scenario Simulator Deck -->
+    <section class="simulator-deck">
+      <div class="deck-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" width="16" height="16" style="animation: pulse-glow 2s infinite;">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <h3>Synthetic Case Simulator (Select a scenario to test intake)</h3>
+      </div>
+      <div class="deck-cards">
+        <!-- Scenario 1: Tenancy deposit dispute -->
+        <div class="deck-card active" data-scenario="deposit">
+          <div class="card-tag tag-housing">Tenancy Law</div>
+          <h4>£980 Flat Deposit Dispute</h4>
+          <p>Jamie's Birmingham flat deposit was never registered in a government protection scheme.</p>
+          <span class="card-risk info-risk">1x to 3x Compensation</span>
+        </div>
+
+        <!-- Scenario 2: BMW Used Car Failure -->
+        <div class="deck-card" data-scenario="bmw">
+          <div class="card-tag tag-consumer">Consumer Rights</div>
+          <h4>BMW Failing Turbo Claim</h4>
+          <p>Marcus's £14,500 used BMW suffered a blown turbo after 12 days; dealer says 'sold as seen'.</p>
+          <span class="card-risk warning-risk">CRA 2015 30-day Window</span>
+        </div>
+
+        <!-- Scenario 3: Photographer Instagram Dispute -->
+        <div class="deck-card" data-scenario="photographer">
+          <div class="card-tag tag-contract">Contract Dispute</div>
+          <h4>Wedding Photographer No-Show</h4>
+          <p>Instagram photographer failed to appear for a £2,500 booking. T&Cs cite force majeure.</p>
+          <span class="card-risk error-risk">Uncapped Liability Issue</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Layout -->
+    <main class="dashboard-layout">
+      <!-- COLUMN 1: AI Chatbot Workspace -->
+      <section class="chat-workspace">
+        <div class="workspace-header">
+          <div class="bot-profile">
+            <div class="bot-avatar">A</div>
+            <div class="bot-status">
+              <h4>Aiden</h4>
+              <span class="status-indicator">Intake Assistant • Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat history container -->
+        <div class="chat-feed" id="chat-history">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- In-Context Chat Inputs -->
+        <div class="chat-input-area">
+          <!-- Quick Reply Suggestion Bar -->
+          <div class="quick-replies" id="chat-suggestions">
+            <!-- Populated dynamically via JS -->
+          </div>
+          
+          <div class="chat-input-bar">
+            <textarea id="chat-textarea" placeholder="Type your answer here..." aria-label="Chat input field"></textarea>
+            <button id="btn-chat-send" class="btn-primary" title="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Simulator Evidence Drawer -->
+          <div class="evidence-drawer">
+            <span class="drawer-label">📎 Simulate Document Uploads:</span>
+            <div class="drawer-buttons" id="mock-upload-buttons">
+              <!-- Upload buttons generated dynamically based on active scenario -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: Live Verified Case Brief Sheet -->
+      <section class="brief-workspace">
+        <div class="workspace-header">
+          <div class="header-left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" width="16" height="16">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <h3>Live Verified Case Brief</h3>
+          </div>
+          
+          <!-- Merit / Triage Gauge -->
+          <div class="brief-triage-gauge" title="Real-time intake confidence and case viability score.">
+            <span class="gauge-label">Intake Viability:</span>
+            <div class="bar-container">
+              <div class="bar-fill" id="merit-bar" style="width: 0%;"></div>
+            </div>
+            <span class="gauge-pct" id="merit-percentage">0%</span>
+          </div>
+        </div>
+
+        <div class="brief-outer-scroller">
+          <div class="brief-paper-sheet">
+            <div class="brief-watermark">CONFIDENTIAL</div>
+            
+            <div class="brief-header-meta">
+              <div class="meta-row">
+                <span class="meta-label">CASE REFERENCE:</span>
+                <span class="meta-value" id="brief-case-id">TRIAGE-2026-05-A</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">CLAIMANT:</span>
+                <span class="meta-value" id="brief-client-name">Jamie Vance</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">DEFENDANT:</span>
+                <span class="meta-value" id="brief-defendant-name">Pending Intake...</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">CASE CATEGORY:</span>
+                <span class="meta-value"><strong id="brief-case-type">Pending Triage...</strong></span>
+              </div>
+            </div>
+
+            <div class="brief-body">
+              <!-- Brief Summary Section -->
+              <div class="brief-section">
+                <h4>I. EXECUTIVE SUMMARY</h4>
+                <p id="brief-summary-text">Aiden is waiting for your statement to begin auditing. Select a simulator card above to test immediately...</p>
+              </div>
+
+              <!-- Brief Timeline Section -->
+              <div class="brief-section">
+                <h4>II. DISPUTE CHRONOLOGY & TIMELINE</h4>
+                <div class="timeline-track" id="brief-timeline-body">
+                  <div class="empty-state-brief">No timeline events recorded yet.</div>
+                </div>
+              </div>
+
+              <!-- Brief Legally Relevant Facts -->
+              <div class="brief-section">
+                <h4>III. KEY LEGAL FACTS & ALLEGATIONS</h4>
+                <ul class="brief-facts-list" id="brief-facts-body">
+                  <li class="empty-state-brief">No legal facts verified yet. Answer Aiden's questions to build these.</li>
+                </ul>
+              </div>
+
+              <!-- Brief Statutory References -->
+              <div class="brief-section">
+                <h4>IV. APPLICABLE UK STATUTORY GROUNDS</h4>
+                <div id="brief-statutes-body">
+                  <p class="empty-state-brief">Statutory references will load automatically as soon as the case type is triaged.</p>
+                </div>
+              </div>
+
+              <!-- Brief Verified Evidence Logs -->
+              <div class="brief-section">
+                <h4>V. VERIFIED EVIDENCE INDEX</h4>
+                <table class="brief-evidence-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 45%;">Evidence Description</th>
+                      <th style="width: 25%;">Verification Mode</th>
+                      <th style="width: 30%;">Audit Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="brief-evidence-body">
+                    <tr>
+                      <td colspan="3" class="empty-state-brief" style="text-align:center;">No documents uploaded. Complete evidence checkmarks inside the Evidence Room.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="brief-footer-signoff">
+              <div class="signoff-line">
+                <span>COMPILED BY: AIDEN INTAKE SUITE</span>
+                <span>STATUS: VERIFIED BRIEF FOR DISCOVERY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Evidence Room & Next Steps -->
+      <section class="evidence-workspace">
+        <div class="workspace-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-secondary)" stroke-width="2" width="16" height="16" class="sparkle-glow">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <h3>Evidence Room</h3>
+        </div>
+
+        <div class="evidence-room-body">
+          <div class="evidence-intro">
+            <p>Adaptive document checklist for the triaged case type. Upload proofs to verify the case's legal merits.</p>
+          </div>
+
+          <!-- Evidence check slots -->
+          <div class="evidence-checklist" id="evidence-room-checklist">
+            <!-- Populated dynamically via JS -->
+            <div class="empty-state-small">Identify your case to populate required document requirements.</div>
+          </div>
+
+          <!-- Handoff Action Cards -->
+          <div class="handoff-action-center">
+            <h3>Handoff Action Center</h3>
+            
+            <button id="btn-export-brief" class="btn-primary" title="Export verified Brief to PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Case Brief
+            </button>
+
+            <button id="btn-copy-brief" class="btn-secondary" title="Copy markdown brief to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Lawyer Markdown
+            </button>
+            
+            <div class="handoff-lawyer-advice" id="handoff-triage-badge">
+              <span class="triage-dot triage-pending"></span>
+              <span id="handoff-triage-text">Awaiting Case Triage...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JS Logic -->
+  <script type="module" src="/case-in-a-box/app.js"></script>
+</body>
+</html>

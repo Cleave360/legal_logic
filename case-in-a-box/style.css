@@ -1,0 +1,934 @@
+/* ==========================================================================
+   CASE IN A BOX - MODERN PREMIUM CSS STYLESHEET
+   ========================================================================== */
+
+:root {
+  /* UI Slate Theme Colors (IDE Frame) */
+  --bg-primary: #0a0d16;
+  --bg-secondary: #121826;
+  --bg-tertiary: #1b2336;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  
+  /* Text Theme Colors */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Neon Accent System */
+  --accent-color: #4f46e5;       /* Royal Indigo */
+  --accent-glow: rgba(79, 70, 229, 0.35);
+  --accent-secondary: #7c3aed;  /* Bright Violet */
+  --accent-sec-glow: rgba(124, 58, 237, 0.25);
+  
+  /* Status Colors */
+  --color-success: #10b981;     /* Emerald */
+  --color-warning: #f59e0b;     /* Amber */
+  --color-error: #ef4444;       /* Red */
+  --color-info: #06b6d4;        /* Cyan */
+
+  /* Realistic Legal Paper Variables */
+  --brief-paper-bg: #fcfbf9;     /* Authentic Warm Parchment White */
+  --brief-ink-color: #1e293b;    /* Charcoal Legal Ink */
+  --brief-border-color: #e2e8f0;
+  
+  /* Typography */
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* --- Base & Reset Rules --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   APP CONTAINER & HEADER Layout
+   ========================================================================== */
+
+.casebox-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.casebox-header {
+  height: 64px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.box-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.case-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-info h2 {
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.badge-beta {
+  font-size: 0.6rem;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.brand-info p {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.btn-ide-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-ide-link:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--text-secondary);
+}
+
+
+/* ==========================================================================
+   TOP PANEL: SIMULATOR DECK CARDS
+   ========================================================================== */
+
+.simulator-deck {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deck-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deck-header h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.deck-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.deck-card {
+  background-color: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.deck-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.deck-card.active {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2.5px var(--accent-glow);
+  background-color: rgba(79, 70, 229, 0.03);
+}
+
+.deck-card h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.deck-card p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.card-tag {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.tag-housing { background-color: rgba(6, 182, 212, 0.15); color: var(--color-info); }
+.tag-consumer { background-color: rgba(16, 185, 129, 0.15); color: var(--color-success); }
+.tag-contract { background-color: rgba(139, 92, 246, 0.15); color: var(--accent-secondary); }
+
+.card-risk {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.info-risk { color: var(--color-info); }
+.warning-risk { color: var(--color-warning); }
+.error-risk { color: var(--color-error); }
+
+
+/* ==========================================================================
+   MAIN DASHBOARD GRID SYSTEM
+   ========================================================================== */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 300px;
+  height: calc(100vh - 175px); /* Header + Deck = 175px */
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.chat-workspace, .brief-workspace, .evidence-workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chat-workspace {
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.brief-workspace {
+  border-right: 1px solid var(--border-color);
+  background-color: #0c101b; /* visual break */
+}
+
+.evidence-workspace {
+  background-color: var(--bg-secondary);
+}
+
+/* Common Header tags inside panel */
+.workspace-header {
+  height: 48px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.workspace-header h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* ==========================================================================
+   COLUMN 1: CONVERSATIONAL AI CHATBOT
+   ========================================================================== */
+
+.bot-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bot-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+.bot-status h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.status-indicator {
+  font-size: 0.65rem;
+  color: var(--color-success);
+  display: block;
+}
+
+/* --- Chat feed bubble scroller --- */
+.chat-feed {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message-bubble {
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: slide-fade-bubble 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slide-fade-bubble {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-bubble.bot {
+  align-self: flex-start;
+}
+
+.message-bubble.user {
+  align-self: flex-end;
+}
+
+.message-text {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.bot .message-text {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-top-left-radius: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.user .message-text {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  color: #ffffff;
+  border-top-right-radius: 0;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.message-meta {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.user .message-meta {
+  align-self: flex-end;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-muted);
+  border-radius: 99px;
+  animation: typing-bounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing-bounce {
+  0%, 100%, 80% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+
+/* --- Input Area & Suggested Actions --- */
+.chat-input-area {
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Quick response capsules */
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reply-pill {
+  background-color: var(--bg-tertiary);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-ui);
+}
+
+.reply-pill:hover {
+  border-color: var(--accent-color);
+  background-color: rgba(79, 70, 229, 0.05);
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+}
+
+#chat-textarea {
+  flex-grow: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 10px 14px;
+  outline: none;
+  resize: none;
+  height: 38px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+}
+
+#chat-textarea:focus {
+  border-color: var(--accent-color);
+}
+
+#btn-chat-send {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0;
+}
+
+/* Mock evidence files selector */
+.evidence-drawer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px dashed var(--border-color);
+  padding-top: 10px;
+}
+
+.drawer-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.drawer-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-upload-sim {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-upload-sim:hover {
+  background-color: rgba(16, 185, 129, 0.15);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+
+/* ==========================================================================
+   COLUMN 2: VERIFIED LAWYER BRIEF (THE PARCHMENT PREVIEW)
+   ========================================================================== */
+
+/* Merit bar visual layout */
+.brief-triage-gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gauge-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.brief-triage-gauge .bar-container {
+  width: 100px;
+  height: 8px;
+  background-color: rgba(255,255,255,0.05);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.brief-triage-gauge .bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-warning), var(--color-success));
+  border-radius: 99px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-pct {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.brief-outer-scroller {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Beautiful legal Parchment */
+.brief-paper-sheet {
+  background-color: var(--brief-paper-bg);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+  width: 100%;
+  max-width: 600px;
+  min-height: 750px;
+  padding: 44px 48px;
+  color: var(--brief-ink-color);
+  font-family: var(--font-serif);
+  line-height: 1.5;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Transparent Diagonal watermark */
+.brief-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.018); /* extremely faint diagonal stamp */
+  letter-spacing: 12px;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brief-header-meta {
+  border-bottom: 2px solid #000000;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-family: var(--font-ui);
+}
+
+.meta-label {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #4a5568;
+}
+
+.meta-value {
+  color: #1a202c;
+}
+
+.brief-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.brief-section h4 {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 3px;
+}
+
+.brief-section p {
+  font-size: 0.92rem;
+  text-align: justify;
+}
+
+.empty-state-brief {
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.brief-facts-list {
+  padding-left: 20px;
+}
+
+.brief-facts-list li {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  text-align: justify;
+}
+
+/* Timeline Track layout inside Brief paper */
+.timeline-track {
+  border-left: 1.5px dashed #94a3b8;
+  margin-left: 8px;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-event {
+  position: relative;
+  font-size: 0.88rem;
+}
+
+.timeline-event::after {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background-color: #475569;
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4f46e5;
+  display: block;
+}
+
+/* Evidence Index Table */
+.brief-evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+}
+
+.brief-evidence-table th, .brief-evidence-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brief-evidence-table th {
+  background-color: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brief-evidence-table td {
+  color: #1e293b;
+}
+
+.brief-footer-signoff {
+  border-top: 1px solid #000;
+  padding-top: 8px;
+  margin-top: 24px;
+  z-index: 2;
+}
+
+.signoff-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================================================
+   COLUMN 3: EVIDENCE ROOM slots
+   ========================================================================== */
+
+.evidence-room-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: calc(100% - 48px);
+  overflow-y: auto;
+}
+
+.evidence-intro p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.evidence-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.evidence-slot {
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.evidence-slot.verified {
+  background-color: rgba(16, 185, 129, 0.05);
+  border-color: var(--color-success);
+}
+
+.evidence-check-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.verified .evidence-check-circle {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.verified .evidence-check-circle::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.evidence-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.evidence-meta h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.evidence-meta span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.verified .evidence-meta span {
+  color: var(--color-success);
+}
+
+/* --- Handoff Action Drawer --- */
+.handoff-action-center {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.handoff-action-center h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.handoff-action-center button {
+  width: 100%;
+  padding: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.handoff-lawyer-advice {
+  margin-top: 6px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+}
+
+.triage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.triage-pending { background-color: var(--text-muted); }
+.triage-active { 
+  background-color: var(--color-success);
+  animation: typing-bounce 1.5s infinite;
+}
+
+#handoff-triage-text {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 1px var(--accent-color)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 4px var(--accent-color)); }
+}

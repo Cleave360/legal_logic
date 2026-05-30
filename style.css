@@ -1,0 +1,1344 @@
+/* ==========================================================================
+   JURISDRAFT IDE - MODERN DESIGN SYSTEM & PREMIUM STYLESHEET
+   ========================================================================== */
+
+/* --- Modern Styling Variables --- */
+:root {
+  /* UI Slate Theme Colors (IDE Frame) */
+  --bg-primary: #0b0f19;
+  --bg-secondary: #131b2e;
+  --bg-tertiary: #1e293b;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  
+  /* Text Theme Colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  /* Neon Accent System */
+  --accent-color: #6366f1;       /* Indigo */
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --accent-secondary: #8b5cf6;  /* Violet */
+  --accent-sec-glow: rgba(139, 92, 246, 0.2);
+  
+  /* Status Colors */
+  --color-success: #10b981;     /* Emerald */
+  --color-warning: #f59e0b;     /* Amber */
+  --color-error: #f43f5e;       /* Rose */
+  --color-info: #3b82f6;        /* Blue */
+
+  /* Glassmorphism Accents */
+  --glass-bg: rgba(19, 27, 46, 0.7);
+  --glass-blur: blur(12px);
+
+  /* Authentic Legal Paper Color Variables */
+  --paper-bg: #fcfbf9;          /* Premium Warm Parchment */
+  --paper-ink: #1e293b;         /* Professional Deep Slate Ink */
+  --paper-border: #e2e8f0;
+  --pleading-line: #f43f5e;     /* Red margin alignment line */
+  
+  /* Fonts */
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-code: 'Fira Code', monospace;
+}
+
+/* --- Base & Reset Elements --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+  font-weight: 600;
+  text-wrap: balance; /* Modern Typographic balancing */
+}
+
+/* --- Custom Scrollbar Styles --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 99px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   APP SHELL LAYOUT
+   ========================================================================== */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* --- Header styling --- */
+.app-header {
+  height: 70px;
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.scales-svg {
+  width: 22px;
+  height: 22px;
+  animation: scale-sway 6s ease-in-out infinite;
+}
+
+@keyframes scale-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.brand-text h1 {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-ide {
+  font-size: 0.65rem;
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent-color);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brand-text p {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* --- Header Controls --- */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.select-wrapper label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#template-selector {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  min-width: 250px;
+  transition: all 0.2s ease;
+}
+
+#template-selector:hover, #template-selector:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Button Styling --- */
+button {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-muted);
+}
+
+/* --- Header Metrics Panel --- */
+.header-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.metric-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--border-color);
+}
+
+.metric-wordcount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.metric-large-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+/* --- Circular Complexity Gauge --- */
+.metric-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gauge-container {
+  position: relative;
+  width: 42px;
+  height: 42px;
+}
+
+.circular-gauge {
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 3.5;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--color-success);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+
+.gauge-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gauge-percentage .pct {
+  font-size: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.metric-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.status-good { color: var(--color-success); }
+.status-warn { color: var(--color-warning); }
+.status-danger { color: var(--color-error); }
+
+
+/* ==========================================================================
+   MAIN DASHBOARD GRID SYSTEM
+   ========================================================================== */
+
+.main-layout {
+  display: grid;
+  /* Left drafting pane, Center live preview, Right sidebar analyzer */
+  grid-template-columns: 1fr 1.1fr 340px;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+/* Responsive collapse if viewport is constrained */
+@media (max-width: 1200px) {
+  .main-layout {
+    grid-template-columns: 1fr 340px;
+  }
+  .preview-pane {
+    display: none; /* Hide preview on tablet sizes, keep editor and analyzer */
+  }
+}
+
+/* --- Common Panel Styles --- */
+.left-pane, .preview-pane, .intelligence-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.left-pane {
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+}
+
+.preview-pane {
+  border-right: 1px solid var(--border-color);
+  background-color: #0d1220; /* Slightly different tone to visually segment columns */
+}
+
+.intelligence-pane {
+  background-color: var(--bg-secondary);
+}
+
+/* --- Pane Tab Headers --- */
+.pane-tabs-header {
+  height: 42px;
+  background-color: rgba(0, 0, 0, 0.2);
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.pane-tab {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0 18px;
+  height: 100%;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pane-tab:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.pane-tab.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+  background-color: rgba(99, 102, 241, 0.03);
+  font-weight: 600;
+}
+
+.pane-contents, .preview-contents {
+  flex-grow: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.pane-content-view, .preview-content-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pane-content-view.active, .preview-content-view.active {
+  display: flex;
+}
+
+
+/* ==========================================================================
+   LEFT PANE: VISUAL LEGAL PAPER DRAFTING EDITOR
+   ========================================================================== */
+
+.editor-outer-scroller {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Authentic legal paper layout styling */
+.legal-paper-margins {
+  background-color: var(--paper-bg);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--paper-border);
+  border-radius: 2px;
+  width: 100%;
+  max-width: 680px;
+  min-height: 800px;
+  display: flex;
+  position: relative;
+}
+
+/* Pleading paper margin lines and line numbers */
+.legal-line-numbers {
+  width: 48px;
+  border-right: 2px double var(--pleading-line); /* Classic legal double red line */
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  align-items: flex-end;
+  padding-right: 12px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.legal-line-numbers span {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  line-height: 2; /* Synced with editor text line-height spacing */
+  color: rgba(194, 65, 12, 0.4); /* Muted rust red typical of legal transcripts */
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.legal-paper-sheet {
+  flex-grow: 1;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- ContentEditable Editor Area --- */
+#legal-editor {
+  flex-grow: 1;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 2; /* Traditional legal double spacing */
+  color: var(--paper-ink);
+  outline: none;
+  min-height: 100%;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+#legal-editor[contenteditable="true"]:empty:before {
+  content: attr(placeholder);
+  color: var(--text-muted);
+  font-style: italic;
+  opacity: 0.65;
+}
+
+/* --- Squiggly Legalese Inline Alert Styling --- */
+.legalese-warning-text {
+  text-decoration: wavy underline var(--color-warning);
+  text-underline-offset: 4px;
+  background-color: rgba(245, 158, 11, 0.06);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.legalese-warning-text:hover {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+
+.editor-footer {
+  height: 32px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.editor-lines-badge {
+  font-family: var(--font-code);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+
+/* ==========================================================================
+   LEFT PANE: CLAUSE LIBRARY DRAWER
+   ========================================================================== */
+
+.clause-library-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+}
+
+.library-search-box {
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+#clause-search {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+#clause-search:hover, #clause-search:focus {
+  border-color: var(--accent-color);
+}
+
+.clause-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+/* Clause List cards */
+.clause-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.clause-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.clause-card-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.clause-card-header h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.btn-add-clause {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+.clause-card-body {
+  padding: 14px 16px;
+}
+
+.clause-preview-text {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.clause-meta-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag-badge {
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+
+/* ==========================================================================
+   CENTER/RIGHT PANE: LIVE OUTPUT & PREVIEWS
+   ========================================================================== */
+
+/* --- Visual Print Document Preview --- */
+.rendered-paper-scroller {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  background-color: #0c101d; /* Elegant deep backdrop */
+}
+
+.rendered-page-shadow {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 2px;
+}
+
+.rendered-legal-page {
+  background-color: #ffffff;
+  color: #1a202c;
+  width: 100%;
+  max-width: 640px;
+  min-height: 820px;
+  padding: 50px 60px;
+  font-family: var(--font-serif);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.rendered-document-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+  color: #000000;
+  border-bottom: 2px solid #000;
+  padding-bottom: 10px;
+}
+
+.rendered-document-body {
+  font-size: 0.95rem;
+}
+
+.rendered-document-body p {
+  margin-bottom: 18px;
+  text-indent: 24px; /* standard legal paragraph indent */
+  text-wrap: pretty;
+}
+
+.rendered-document-body h2 {
+  font-family: var(--font-serif);
+  color: #000000;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  text-indent: 0;
+}
+
+/* List/items rendering inside visual document */
+.rendered-document-body ol, .rendered-document-body ul {
+  padding-left: 36px;
+  margin-bottom: 18px;
+}
+
+.rendered-document-body li {
+  margin-bottom: 10px;
+  text-wrap: pretty;
+}
+
+/* --- LaTeX Source View --- */
+.latex-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px;
+}
+
+.latex-editor-header {
+  height: 32px;
+  background-color: var(--bg-tertiary);
+  border-radius: 6px 6px 0 0;
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.latex-filename {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.latex-engine-tag {
+  font-size: 0.65rem;
+  background-color: rgba(99, 102, 241, 0.15);
+  color: var(--accent-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.latex-pre-code {
+  flex-grow: 1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 0 0 6px 6px;
+  margin: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+#latex-output-code {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #38bdf8; /* styled LaTeX tint */
+  display: block;
+  white-space: pre;
+}
+
+
+/* ==========================================================================
+   RIGHT SIDEBAR: LEGAL INTELLIGENCE SUITE
+   ========================================================================== */
+
+.sidebar-header {
+  height: 48px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-header h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ai-sparkle {
+  color: var(--accent-secondary);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.8; transform: scale(1); filter: drop-shadow(0 0 1px var(--accent-secondary)); }
+  50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 4px var(--accent-secondary)); }
+}
+
+.intelligence-widgets {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.intel-widget {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.widget-title {
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.01);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widget-title h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.widget-count-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.badge-warning { background-color: var(--color-warning); color: #000; }
+.badge-error { background-color: var(--color-error); color: #fff; }
+.badge-info { background-color: var(--color-info); color: #fff; }
+
+.widget-body {
+  padding: 14px;
+  flex-grow: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 10px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.empty-state-small {
+  text-align: center;
+  padding: 12px 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.success-text {
+  color: var(--color-success);
+}
+
+/* --- Widget 1: Legalese Cards --- */
+.legalese-issue-card {
+  background-color: var(--bg-secondary);
+  border-left: 3px solid var(--color-warning);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.legalese-issue-card:hover {
+  transform: translateX(2px);
+  background-color: var(--bg-tertiary);
+}
+
+.issue-word {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--color-warning);
+  font-size: 0.95rem;
+}
+
+.issue-suggestion {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.issue-suggestion strong {
+  color: #ffffff;
+}
+
+.btn-autofix {
+  align-self: flex-end;
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-autofix:hover {
+  background-color: var(--color-warning);
+  color: #000000;
+}
+
+/* --- Widget 2: Sub-tab selectors --- */
+.tabs-sub-header {
+  display: flex;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  padding: 2px;
+  margin-bottom: 12px;
+}
+
+.sub-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  font-size: 0.72rem;
+  padding: 6px 0;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+}
+
+.sub-tab.active {
+  background-color: var(--bg-tertiary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sub-tab-view {
+  display: none;
+}
+
+.sub-tab-view.active {
+  display: block;
+}
+
+.terms-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.term-pill {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.term-pill.unused {
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--color-warning);
+}
+
+.term-pill.valid {
+  border-color: rgba(16, 185, 129, 0.2);
+  color: var(--color-success);
+}
+
+/* Audit warning lists */
+.warnings-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.audit-warning-card {
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.audit-warning-card.err {
+  border-left: 3px solid var(--color-error);
+}
+
+.audit-warning-card.warn {
+  border-left: 3px solid var(--color-warning);
+}
+
+.warning-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warning-icon.err { color: var(--color-error); }
+.warning-icon.warn { color: var(--color-warning); }
+
+.warning-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.warning-card-text strong {
+  color: #ffffff;
+}
+
+.warning-card-text p {
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* --- Widget 3: Contract Completeness Checklist --- */
+.completeness-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.completeness-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.completeness-list li.checked {
+  opacity: 1;
+}
+
+.checkbox-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.completeness-list li.checked .checkbox-circle {
+  border-color: var(--color-success);
+  background-color: var(--color-success);
+}
+
+.completeness-list li.checked .checkbox-circle::after {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.check-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.check-text strong {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.check-text span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PAPERWORK CRUSHER MODE STYLES
+   ========================================================================== */
+
+/* --- Sidebar Tabs Bar --- */
+.sidebar-tabs-bar {
+  display: flex;
+  height: 38px;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.sidebar-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-tab:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.sidebar-tab.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+  background-color: rgba(99, 102, 241, 0.03);
+  font-weight: 600;
+}
+
+/* --- Panel View Control --- */
+.sidebar-panel-view {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sidebar-panel-view.active {
+  display: flex;
+}
+
+/* --- Executive Summary Card --- */
+.crusher-summary-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* --- Hidden Trap Cards --- */
+.trap-risk-card {
+  background-color: var(--bg-secondary);
+  border-left: 3.5px solid var(--color-error);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trap-risk-card:hover {
+  transform: translateX(3px);
+  border-left-color: #ff3366;
+  box-shadow: 0 6px 15px rgba(244, 63, 94, 0.08);
+}
+
+.trap-risk-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trap-risk-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.btn-crush-action {
+  align-self: flex-end;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-crush-action:hover {
+  background-color: var(--color-success);
+  color: #000000;
+}
+
+/* --- Deadlines Obligations Timeline --- */
+.timeline-container {
+  position: relative;
+  margin-left: 12px;
+  border-left: 2px dashed var(--bg-tertiary);
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-bullet {
+  position: absolute;
+  left: -27px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  border: 2.5px solid var(--bg-primary);
+  background-color: var(--color-warning);
+  box-shadow: 0 0 6px var(--color-warning);
+  transition: transform 0.2s ease;
+}
+
+.timeline-item:hover .timeline-bullet {
+  transform: scale(1.2);
+}
+
+.timeline-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.timeline-desc {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* --- Negotiation Email Responder --- */
+.proposal-mail-box {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mail-header {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mail-header strong {
+  color: #ffffff;
+}
+
+#proposal-mail-text {
+  background-color: var(--bg-secondary);
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  padding: 12px;
+  width: 100%;
+  height: 170px;
+  outline: none;
+  resize: none;
+}
+
