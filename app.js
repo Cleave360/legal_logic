@@ -246,6 +246,14 @@ const proposalMailHeaders = document.getElementById("proposal-mail-headers");
 const proposalMailText = document.getElementById("proposal-mail-text");
 const btnCopyProposal = document.getElementById("btn-copy-proposal");
 
+// Dictation & Plain English Reader References
+const btnDictate = document.getElementById("btn-dictate");
+const tabPlain = document.getElementById("preview-tab-plain");
+const viewPlain = document.getElementById("view-plain-document");
+const plainReaderBody = document.getElementById("plain-reader-body");
+let speechRecognitionInstance = null;
+let isRecordingSpeech = false;
+
 // --- Pre-defined Clause Boilerplate Bank ---
 const CLAUSE_BANK = [
   {
@@ -333,7 +341,15 @@ function setupEventListeners() {
   
   // Center Column Tabs (Visual Preview / LaTeX Output)
   tabRendered.addEventListener("click", () => switchPreviewTab("rendered"));
+  if (tabPlain) {
+    tabPlain.addEventListener("click", () => switchPreviewTab("plain"));
+  }
   tabLatex.addEventListener("click", () => switchPreviewTab("latex"));
+  
+  // Voice Dictation trigger
+  if (btnDictate) {
+    btnDictate.addEventListener("click", toggleDictation);
+  }
   
   // Sidebar Mode Selector (Auditor / Paperwork Crusher)
   sidebarTabAuditor.addEventListener("click", () => switchSidebarMode("auditor"));
@@ -374,9 +390,11 @@ function switchLeftPane(paneId) {
 function switchPreviewTab(viewId) {
   state.activeView = viewId;
   tabRendered.classList.toggle("active", viewId === "rendered");
+  if (tabPlain) tabPlain.classList.toggle("active", viewId === "plain");
   tabLatex.classList.toggle("active", viewId === "latex");
   
   viewRendered.classList.toggle("active", viewId === "rendered");
+  if (viewPlain) viewPlain.classList.toggle("active", viewId === "plain");
   viewLatex.classList.toggle("active", viewId === "latex");
 }
 
@@ -541,6 +559,9 @@ function analyzeDocument() {
   // 8. Sync Live LaTeX Preview & Document Print view
   syncLaTeXPreview(text);
   syncVisualDocument(text, legaleseIssues, auditReport.definedTerms);
+  
+  // 9. Sync Plain English Reader mode
+  compilePlainEnglishReader(text);
 }
 
 // Syncing line numbers visually
@@ -1452,4 +1473,291 @@ function downloadTexFile() {
   
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+}
+
+/* ==========================================================================
+   VOICE DICTATION & SPEECH CLEANUP CONTROLLERS
+   ========================================================================== */
+
+function cleanTranscriptionText(rawText) {
+  if (!rawText) return "";
+  
+  let text = rawText;
+  
+  // 1. Convert verbal punctuation commands
+  text = text.replace(/\b(?:new paragraph|next paragraph)\b/gi, "\n\n");
+  text = text.replace(/\b(?:new line|next line)\b/gi, "\n");
+  text = text.replace(/\b(?:full stop|period)\b/gi, ".");
+  text = text.replace(/\bcomma\b/gi, ",");
+  text = text.replace(/\bcolon\b/gi, ":");
+  text = text.replace(/\b(?:semicolon|semi colon)\b/gi, ";");
+  text = text.replace(/\b(?:open quote|open quotes)\b/gi, '"');
+  text = text.replace(/\b(?:close quote|close quotes)\b/gi, '"');
+  
+  // 2. Filter out filler speech ("ums", "ahs", "uhs", "ers" and their variations)
+  // We match fillers and any optional preceding/trailing conjunctions (like "and", "or")
+  // to avoid leaving dangling "and"s or "or"s in the sentence.
+  const fillers = [
+    /\b(?:and\s+|or\s+)?(?:um+s?|uh+s?|ah+s?|er+s?|eh+s?|hm+s?|err+s?)(?:\s+and|\s+or)?\b/gi,
+    /\b(?:you know|sort of|kind of|like)\b/gi
+  ];
+  fillers.forEach(regex => {
+    text = text.replace(regex, "");
+  });
+  
+  // 3. Clean up double repeated words (stutters: e.g. "the the", "we we")
+  // Run it twice to catch multiple stutters
+  text = text.replace(/\b(\w+)\s+\1\b/gi, "$1");
+  text = text.replace(/\b(\w+)\s+\1\b/gi, "$1");
+  
+  // 4. Sanitize whitespace around punctuation
+  text = text.replace(/\s+([.,;:?!])/g, "$1");
+  text = text.replace(/([.,;:?!])(?=[^\s\d])/g, "$1 "); // Ensure space after punctuation (excluding digits)
+  
+  // 5. Clean up duplicate or messy punctuation resulting from filler removal
+  text = text.replace(/,\s*\./g, ".");
+  text = text.replace(/\.\s*,/g, ".");
+  text = text.replace(/,\s*,+/g, ",");
+  text = text.replace(/;+/g, ";");
+  
+  // 6. Ensure single spacing and trim whitespace
+  text = text.replace(/\s+/g, " ");
+  text = text.trim();
+  
+  // 7. Capitalize sentences
+  text = text.replace(/(^\s*|[.!?]\s+)([a-z])/g, (match, separator, char) => {
+    return separator + char.toUpperCase();
+  });
+  
+  return text;
+}
+
+function toggleDictation() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  
+  if (!SpeechRecognition) {
+    alert("Speech recognition is not supported in this browser. Please use Chrome, Safari, or Edge.");
+    return;
+  }
+  
+  if (isRecordingSpeech) {
+    // Stop recording
+    if (speechRecognitionInstance) {
+      speechRecognitionInstance.stop();
+    }
+    return;
+  }
+  
+  // Start recording
+  speechRecognitionInstance = new SpeechRecognition();
+  speechRecognitionInstance.continuous = true;
+  speechRecognitionInstance.interimResults = false; // final results only for better cleanup
+  speechRecognitionInstance.lang = "en-US";
+  
+  speechRecognitionInstance.onstart = () => {
+    isRecordingSpeech = true;
+    btnDictate.classList.add("btn-recording");
+    btnDictate.innerHTML = `
+      <span class="mic-pulse-dot"></span>
+      🔴 Recording...
+    `;
+    console.log("Speech recognition active...");
+  };
+  
+  speechRecognitionInstance.onresult = (event) => {
+    let resultText = "";
+    for (let i = event.resultIndex; i < event.results.length; ++i) {
+      if (event.results[i].isFinal) {
+        resultText += event.results[i][0].transcript + " ";
+      }
+    }
+    
+    if (resultText.trim() === "") return;
+    
+    // Clean up transcription (strip ums, ahs, stutters)
+    const cleanedText = cleanTranscriptionText(resultText);
+    
+    // Insert text at cursor position in editor
+    insertTextAtCursor(cleanedText);
+  };
+  
+  speechRecognitionInstance.onerror = (event) => {
+    console.error("Speech recognition error:", event.error);
+    stopSpeechRecordingUI();
+  };
+  
+  speechRecognitionInstance.onend = () => {
+    stopSpeechRecordingUI();
+  };
+  
+  speechRecognitionInstance.start();
+}
+
+function stopSpeechRecordingUI() {
+  isRecordingSpeech = false;
+  btnDictate.classList.remove("btn-recording");
+  btnDictate.innerHTML = `
+    <span class="mic-pulse-dot"></span>
+    🎤 Dictate
+  `;
+}
+
+function insertTextAtCursor(text) {
+  editor.focus();
+  const selection = window.getSelection();
+  
+  if (!selection.rangeCount) {
+    editor.innerText += text;
+    analyzeDocument();
+    return;
+  }
+  
+  const range = selection.getRangeAt(0);
+  
+  if (!editor.contains(range.commonAncestorContainer)) {
+    editor.innerText += text;
+    analyzeDocument();
+    return;
+  }
+  
+  range.deleteContents();
+  const textNode = document.createTextNode(text);
+  range.insertNode(textNode);
+  
+  // Position caret after inserted text
+  range.setStartAfter(textNode);
+  range.setEndAfter(textNode);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  
+  // Re-run compilers
+  analyzeDocument();
+}
+
+/* ==========================================================================
+   PLAIN ENGLISH CONTRACT READER ENGINE
+   ========================================================================== */
+
+function compilePlainEnglishReader(text) {
+  if (!plainReaderBody) return;
+  
+  plainReaderBody.innerHTML = "";
+  
+  if (text.trim() === "") {
+    plainReaderBody.innerHTML = `<div class="empty-state">Insert a contract to view its plain English translation here...</div>`;
+    return;
+  }
+  
+  // Split into paragraphs/sections
+  const paragraphs = text.split(/\n\n+/);
+  
+  paragraphs.forEach((para) => {
+    const trimmed = para.trim();
+    if (trimmed === "" || trimmed.length < 10) return;
+    
+    let severity = "preamble"; // preamble, covenant, warning, caution
+    let title = "Contract Clause";
+    let explanation = "The parties agree to standard operational terms.";
+    let badgeText = "Preamble";
+    
+    // Perform keyword analysis to classify paragraph
+    if (/\b(?:mutual non-disclosure agreement|independent contractor agreement|seed stage term sheet|deed of contract)\b/i.test(trimmed)) {
+      severity = "preamble";
+      title = "Agreement Header";
+      explanation = "Defines the type of legal agreement being signed.";
+      badgeText = "Structure";
+    } 
+    else if (/\b(by and between|entered into|dated as of|effective date)\b/i.test(trimmed)) {
+      severity = "preamble";
+      title = "Parties and Effective Date";
+      explanation = "Identifies who is signing the contract and establishes the exact date it takes effect.";
+      badgeText = "Signatories";
+    }
+    else if (/\bwitnesseth\b/i.test(trimmed) || /\bwhereas\b/i.test(trimmed)) {
+      severity = "preamble";
+      title = "Recitals (Preamble)";
+      explanation = "Explains the background reasons why the parties are entering this contract.";
+      badgeText = "Recitals";
+    }
+    else if (/\bdefinition of confidential information\b/i.test(trimmed) || (/\bconfidential information\b/i.test(trimmed) && /\bmean\b/i.test(trimmed))) {
+      severity = "covenant";
+      title = "Scope of Secrecy";
+      explanation = "Defines what specific information is considered secret. Be sure oral disclosures are put in writing within 30 days.";
+      badgeText = "Covenant";
+    }
+    else if (/\bexclusively to Company\b/i.test(trimmed) && /\bwork-made-for-hire\b/i.test(trimmed)) {
+      severity = "caution";
+      title = "Unilateral IP Transfer";
+      explanation = "CAUTION: You lose ownership of all code and designs immediately. There is no protection for your pre-existing libraries, which could block you from reusing your own tools.";
+      badgeText = "IP Trap";
+    }
+    else if (/\bpre-existing code\b/i.test(trimmed) && /\bContractor IP\b/i.test(trimmed)) {
+      severity = "covenant";
+      title = "Balanced IP Ownership";
+      explanation = "SAFE CLAUSE: You retain ownership of your pre-existing tools and libraries, granting the company a license to use them embedded in the work product.";
+      badgeText = "Safe IP";
+    }
+    else if (/\bindemnify and hold harmless\b/i.test(trimmed) && /\bany and all losses\b/i.test(trimmed) && !/\blimited to\b/i.test(trimmed)) {
+      severity = "caution";
+      title = "Uncapped Liability Trap";
+      explanation = "CAUTION: You agree to cover unlimited losses, legal fees, or damages. If there is a dispute, you could face massive financial liability with no cap.";
+      badgeText = "Indemnity Trap";
+    }
+    else if (/\blimit.*liability\b/i.test(trimmed) || /\bshall not exceed Ten Thousand Dollars\b/i.test(trimmed)) {
+      severity = "covenant";
+      title = "Capped Liability Protection";
+      explanation = "SAFE CLAUSE: Liability is capped at direct damages up to $10,000. Indirect, special, or consequential damages are completely waived.";
+      badgeText = "Safe Liability";
+    }
+    else if (/\bduration of their secrecy\b/i.test(trimmed) && /\btrade secrets\b/i.test(trimmed)) {
+      severity = "warning";
+      title = "Infinite Secrecy Duration";
+      explanation = "WARNING: Forces you to protect trade secrets forever. This is an infinite compliance burden. Standard corporate NDAs terminate in 3-5 years.";
+      badgeText = "Lock-In";
+    }
+    else if (/\bthree \(3\) years from the Effective Date\b/i.test(trimmed) && /\bautomatically expire\b/i.test(trimmed)) {
+      severity = "covenant";
+      title = "Confidentiality Term Limit";
+      explanation = "SAFE CLAUSE: Your confidentiality obligations automatically expire three (3) years from the effective date, allowing final contract closure.";
+      badgeText = "Safe Term";
+    }
+    else if (/\bgoverned by\b/i.test(trimmed) || /\blaws of the state\b/i.test(trimmed)) {
+      severity = "preamble";
+      title = "Governing Law (Jurisdiction)";
+      explanation = "Determines which state's laws will resolve contract disputes (e.g. Delaware, California, or New York). Any lawsuit must be filed there.";
+      badgeText = "Jurisdiction";
+    }
+    else if (/\bIN WITNESS WHEREOF\b/i.test(trimmed) || /\bBy:\s*_____\b/i.test(trimmed)) {
+      severity = "preamble";
+      title = "Signatures Block";
+      explanation = "Binding sign-off section. Once signed by authorized corporate representatives, the contract is legally active.";
+      badgeText = "Execution";
+    }
+    else if (/\bpay\b/i.test(trimmed) || /\bfee\b/i.test(trimmed) || /\bcompensation\b/i.test(trimmed)) {
+      severity = "covenant";
+      title = "Compensation & Fees";
+      explanation = "Defines how much you get paid (e.g., $100 per hour) and the invoice processing schedule (e.g., within 15 days).";
+      badgeText = "Payment";
+    }
+    else if (/\bshall\b/i.test(trimmed) || /\bagrees to\b/i.test(trimmed)) {
+      severity = "covenant";
+      title = "Contractual Obligation";
+      explanation = "Establishes a binding duty on a party. In legal documents, the word 'shall' marks mandatory covenants.";
+      badgeText = "Covenant";
+    }
+
+    const card = document.createElement("div");
+    card.className = `plain-reader-card card-${severity}`;
+    
+    card.innerHTML = `
+      <div class="plain-reader-card-header">
+        <span class="plain-reader-card-title">${title}</span>
+        <span class="plain-reader-card-badge">${badgeText}</span>
+      </div>
+      <div class="plain-reader-card-jargon">${escapeHtml(trimmed)}</div>
+      <div class="plain-reader-card-simple">${explanation}</div>
+    `;
+    
+    plainReaderBody.appendChild(card);
+  });
 }

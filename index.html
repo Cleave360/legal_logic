@@ -141,7 +141,13 @@
             </div>
             <div class="editor-footer">
               <span class="editor-info-tips">💡 Tip: Double-click any word to view details. Hover highlighted legalese for instant translations.</span>
-              <span class="editor-lines-badge" id="editor-total-lines">Lines: 0</span>
+              <div style="display:flex; align-items:center; gap:16px;">
+                <button id="btn-dictate" class="btn-secondary" style="padding: 4px 10px; font-size: 0.72rem; border-radius: 4px; display:inline-flex; align-items:center; gap:6px; font-weight:600; cursor:pointer;" title="Start voice dictation">
+                  <span class="mic-pulse-dot"></span>
+                  🎤 Dictate
+                </button>
+                <span class="editor-lines-badge" id="editor-total-lines">Lines: 0</span>
+              </div>
             </div>
           </div>
 
@@ -172,6 +178,10 @@
             Compiled Legal Document
           </button>
           
+          <button id="preview-tab-plain" class="pane-tab" data-view="plain">
+            📖 Plain English Reader
+          </button>
+          
           <button id="preview-tab-latex" class="pane-tab" data-view="latex">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
               <polyline points="16 18 22 12 16 6"></polyline>
@@ -193,6 +203,15 @@
                     <!-- Synced and compiled HTML output goes here -->
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plain English Reader document view -->
+          <div id="view-plain-document" class="preview-content-view">
+            <div class="rendered-paper-scroller" style="background-color: #0b0e14; padding: 20px;">
+              <div class="plain-reader-container" id="plain-reader-body" style="width:100%; max-width:600px; display:flex; flex-direction:column; gap:16px;">
+                <!-- Live section-by-section natural language translation cards go here -->
               </div>
             </div>
           </div>

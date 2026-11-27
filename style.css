@@ -1342,3 +1342,126 @@ button {
   resize: none;
 }
 
+/* ==========================================================================
+   VOICE DICTATION & PLAIN ENGLISH READER STYLES
+   ========================================================================== */
+
+/* --- Microphone Pulsing Indicator --- */
+.mic-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-muted);
+  border-radius: 99px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Button Active Recording state */
+.btn-recording {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+  color: var(--color-error) !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.2);
+}
+
+.btn-recording .mic-pulse-dot {
+  background-color: var(--color-error);
+  box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  animation: mic-pulse-anim 1.2s infinite ease-in-out;
+}
+
+@keyframes mic-pulse-anim {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(244, 63, 94, 0);
+  }
+  100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+/* --- Plain English Reader Panels --- */
+.plain-reader-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plain-reader-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Specific card severity status left borders */
+.plain-reader-card.card-preamble { border-left: 4px solid var(--accent-color); }
+.plain-reader-card.card-covenant { border-left: 4px solid var(--color-success); }
+.plain-reader-card.card-warning { border-left: 4px solid var(--color-warning); }
+.plain-reader-card.card-caution { border-left: 4px solid var(--color-error); }
+
+.plain-reader-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plain-reader-card-title {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.plain-reader-card-badge {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-preamble .plain-reader-card-badge { color: var(--accent-color); background-color: rgba(99, 102, 241, 0.1); }
+.card-covenant .plain-reader-card-badge { color: var(--color-success); background-color: rgba(16, 185, 129, 0.1); }
+.card-warning .plain-reader-card-badge { color: var(--color-warning); background-color: rgba(245, 158, 11, 0.1); }
+.card-caution .plain-reader-card-badge { color: var(--color-error); background-color: rgba(239, 68, 68, 0.1); }
+
+.plain-reader-card-jargon {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-style: italic;
+  border-left: 2px solid var(--border-color);
+  padding-left: 12px;
+  margin-left: 2px;
+}
+
+.plain-reader-card-simple {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.plain-reader-card-simple::before {
+  content: "👉";
+  flex-shrink: 0;
+}
+
+
